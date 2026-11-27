@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reading Practice</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f7f4;--card:#fff;--ink:#1d2a2a;--mute:#5f6e6e;--line:#d9dfdc;--acc:#1f6f6b;--ok:#17803d;--bad:#b3261e;--okbg:#e4f4ea;--badbg:#fbe6e4;--hl:#fff3c4}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a1a;--card:#1b2626;--ink:#e6eeee;--mute:#9fb0b0;--line:#2f3f3f;--acc:#5fc2bb;--ok:#6fd392;--bad:#ff8a80;--okbg:#17332460;--badbg:#3a1f1d;--hl:#4a4320}}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Georgia,"Times New Roman",serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 14px;font-family:system-ui,sans-serif}
+header h1{font-size:16px;margin:0;flex:1 1 140px}
+button,select{font:14px system-ui,sans-serif;padding:6px 12px;border:1px solid var(--acc);background:var(--card);color:var(--acc);border-radius:6px;cursor:pointer}
+button.on,button.pri{background:var(--acc);color:var(--bg)}
+main{max-width:1100px;margin:0 auto;padding:14px}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.pane{display:none}.pane.show{display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 18px}
+.passage{max-height:80vh;overflow:auto}
+.passage h2{margin-top:0}.passage p{margin:.6em 0}
+.passage b.l{color:var(--acc);margin-right:6px;font-family:system-ui}
+.q{font-family:system-ui,sans-serif;font-size:15px;padding:8px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border:0}
+.q input[type=text]{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:4px 8px;border-radius:5px;width:130px;font-size:14px}
+.q select{padding:3px 6px}
+.q.ok{background:var(--okbg)}.q.bad{background:var(--badbg)}
+.fb{display:none;font-size:13px;margin-top:4px}.show-fb .fb{display:block}
+.ok .fb{color:var(--ok)}.bad .fb{color:var(--bad)}
+.sec{font-family:system-ui,sans-serif;font-size:14px;color:var(--mute);margin:14px 0 4px}
+.sec b{color:var(--ink)}
+.score{font:600 15px system-ui,sans-serif;margin:10px 0}
+.w{border-bottom:1px dotted var(--acc);cursor:pointer}
+.gl-off .w{border:0;cursor:text}
+#tip{position:fixed;display:none;z-index:9;background:var(--card);border:1px solid var(--acc);border-radius:8px;padding:6px 10px;font:15px system-ui,sans-serif;box-shadow:0 4px 14px #0003;max-width:220px}
+#tip small{display:block;color:var(--mute)}.nopy #tip small{display:none}
+.num{display:inline-block;min-width:26px;font-weight:600}
+</style></head><body>
+<header>
+<h1>IELTS Reading Practice</h1>
+<button id="bGl" class="on">Glossary 词汇: on</button>
+<button id="bPy" class="on">Pinyin 拼音: shown</button>
+</header>
+<main>
+<div class="tabs" id="tabs"></div>
+<div id="panes"></div>
+</main>
+<div id="tip"></div>
+<script>
+const L=["A","B","C"];
+const P=[
+{t:"Passage 1 – The concept of intelligence",
+paras:[
+["A","Looked at in one way, everyone knows what intelligence is; looked at in another way, no one does. In other words, people all have unconscious notions – known as ‘implicit theories’ – of intelligence, but no one knows for certain what it actually is. This chapter addresses how people conceptualize intelligence, whatever it may actually be. But why should we even care what people think intelligence is, as opposed only to valuing whatever it actually is? There are at least four reasons people’s conceptions of intelligence matter."],
+["B","First, implicit theories of intelligence drive the way in which people perceive and evaluate their own intelligence and that of others. To better understand the judgments people make about their own and others’ abilities, it is useful to learn about people’s implicit theories. For example, parents’ implicit theories of their children’s language development will determine at what ages they will be willing to make various corrections in their children’s speech. More generally, parents’ implicit theories of intelligence will determine at what ages they believe their children are ready to perform various cognitive tasks. Job interviewers will make hiring decisions on the basis of their implicit theories of intelligence. People will decide who to be friends with on the basis of such theories. In sum, knowledge about implicit theories of intelligence is important because this knowledge is so often used by people to make judgments in the course of their everyday lives."],
+["C","Second, the implicit theories of scientific investigators ultimately give rise to their explicit theories. Thus it is useful to find out what these implicit theories are. Implicit theories provide a framework that is useful in defining the general scope of a phenomenon – especially a not-well-understood phenomenon. These implicit theories can suggest what aspects of the phenomenon have been more or less attended to in previous investigations."],
+["D","Third, implicit theories can be useful when an investigator suspects that existing explicit theories are wrong or misleading. If an investigation of implicit theories reveals little correspondence between the extant implicit and explicit theories, the implicit theories may be wrong. But the possibility also needs to be taken into account that the explicit theories are wrong and in need of correction or supplementation. For example, some implicit theories of intelligence suggest the need for expansion of some of our explicit theories of the construct."],
+["E","Finally, understanding implicit theories of intelligence can help elucidate developmental and cross-cultural differences. As mentioned earlier, people have expectations for intellectual performances that differ for children of different ages. How these expectations differ is in part a function of culture. For example, expectations for children who participate in Western-style schooling are almost certain to be different from those for children who do not participate in such schooling."],
+["F","I have suggested that there are three major implicit theories of how intelligence relates to society as a whole (Sternberg, 1997). These might be called Hamiltonian, Jeffersonian, and Jacksonian. These views are not based strictly, but rather, loosely, on the philosophies of Alexander Hamilton, Thomas Jefferson, and Andrew Jackson, three great statesmen in the history of the United States."],
+["G","The Hamiltonian view, which is similar to the Platonic view, is that people are born with different levels of intelligence and that those who are less intelligent need the good offices of the more intelligent to keep them in line, whether they are called government officials or, in Plato’s term, philosopher-kings. Herrnstein and Murray (1994) seem to have shared this belief when they wrote about the emergence of a cognitive (high-IQ) elite, which eventually would have to take responsibility for the largely irresponsible masses of non-elite (low-IQ) people who cannot take care of themselves. Left to themselves, the unintelligent would create, as they always have created, a kind of chaos."],
+["H","The Jeffersonian view is that people should have equal opportunities, but they do not necessarily avail themselves equally of these opportunities and are not necessarily equally rewarded for their accomplishments. People are rewarded for what they accomplish, if given equal opportunity. Low achievers are not rewarded to the same extent as high achievers. In the Jeffersonian view, the goal of education is not to favor or foster an elite, as in the Hamiltonian tradition, but rather to allow children the opportunities to make full use of the skills they have. My own views are similar to these (Sternberg, 1997)."],
+["I","The Jacksonian view is that all people are equal, not only as human beings but in terms of their competencies – that one person would serve as well as another in government or on a jury or in almost any position of responsibility. In this view of democracy, people are essentially intersubstitutable except for specialized skills, all of which can be learned. In this view, we do not need or want any institutions that might lead to favoring one group over another."],
+["J","Implicit theories of intelligence and of the relationship of intelligence to society perhaps need to be considered more carefully than they have been because they often serve as underlying presuppositions for explicit theories and even experimental designs that are then taken as scientific contributions. Until scholars are able to discuss their implicit theories and thus their assumptions, they are likely to miss the point of what others are saying when discussing their explicit theories and their data."]],
+qs:[
+{h:"Questions 1–3: Which section (A–J) contains the following information?",type:"sel",opts:"ABCDEFGHIJ".split(""),items:[
+["Information about how non-scientists’ assumptions about intelligence influence their behavior towards others","B","Section B: parents, job interviewers and friendship choices."],
+["A reference to lack of clarity over the definition of intelligence","A","Section A: “no one knows for certain what it actually is”."],
+["The point that a researcher’s implicit and explicit theories may be very different","D","Section D: little correspondence between implicit and explicit theories."]]},
+{h:"Questions 4–6: YES / NO / NOT GIVEN",type:"sel",opts:["YES","NO","NOT GIVEN"],items:[
+["Slow language development in children is likely to prove disappointing to their parents.","NOT GIVEN","Parents’ corrections are mentioned, but not disappointment."],
+["People’s expectations of what children should gain from education are universal.","NO","Section E: expectations differ by culture and schooling."],
+["Scholars may discuss theories without fully understanding each other.","YES","Section J: they may “miss the point” of what others say."]]},
+{h:"Questions 7–13: Match each statement with the theory. A = Hamiltonian, B = Jeffersonian, C = Jacksonian",type:"sel",opts:["A","B","C"],items:[
+["It is desirable for the same possibilities to be open to everyone.","B","Jeffersonian: equal opportunities."],
+["No section of society should have preferential treatment at the expense of another.","C","Jacksonian: no institutions favoring one group."],
+["People should only gain benefits on the basis of what they actually achieve.","B","Jeffersonian: rewarded for accomplishments."],
+["Variation in intelligence begins at birth.","A","Hamiltonian: born with different levels."],
+["The more intelligent people should be in positions of power.","A","Hamiltonian: philosopher-kings, elite."],
+["Everyone can develop the same abilities.","C","Jacksonian: all skills can be learned."],
+["People of low intelligence are likely to lead uncontrolled lives.","A","Hamiltonian: the unintelligent create chaos."]]}]},
+
+{t:"Passage 2 – Bees on guard",
+paras:[
+["","No region of Kenya records more confrontations between people and elephants than the Tsavo area, and it's on farms near Tsavo East National Park that subsistence farmers have found an unlikely ally in the honeybee. In the first two decades of this century, Kenya's human population increased by more than half. This expansion has pushed farms and villages into land that elephants once used freely. The difficulty is that elephants continue to leave the park in search of food, water and mates, and the maize, beans, watermelons and pumpkins now growing on farms in their path are very attractive to them, so farmers can lose a considerable share of the harvest. Fully grown elephants have few natural predators, but there's one creature they will go out of their way to avoid. In fact, the largest animal on land is afraid of a small insect and its painful sting."],
+["","This is where zoologist Lucy King comes in. She works for the conservation charity Save the Elephants and for the University of Oxford. In particular, she's been searching for a deterrent that protects crops without injuring the elephants. Her latest study shows that fences hung with hives can protect small farms by turning the majority of elephants away. She believes this could help farmers and elephants share the land."],
+["","Construction is quite straightforward: a hive, or an imitation one, hangs every ten metres, and all are linked by a wire, so that an elephant pushing against the fence sets the hives swinging and releases the bees."],
+["","Working with colleagues from Oxford and Save the Elephants, King showed in 2007 that elephants resting in the shade would walk away when they heard a recording of disturbed bees. Later experiments revealed that they also shook their heads, threw dust and made a low rumbling call that warned others of the danger."],
+["","‘We weren't surprised that they responded to the threatening sound of disturbed bees,’ King said, ‘but we were surprised at how quickly they responded to the sounds by running away.’ ‘Almost half of our study herds started to move away within 10 seconds of the bee playback.’ By contrast, the elephants largely ignored a control recording of white noise."],
+["","The latest study, which appeared in the journal Conservation Science and Practice, measured the effectiveness of such fences on small farms in Sagalla, near Tsavo East National Park."],
+["","Over nine years, farmers in two Sagalla villages helped to record what the elephants did around their farms, while camera traps helped to identify individual elephants. The day after each raid, a team member visited to verify the farmer's account, counting the footprints that the animals had left around the farm."],
+["","The beehive fences repelled about three-quarters of the elephants that approached the farms, and 86.3 percent of those that arrived in the main growing season, when the crops were at their most attractive. The fences work best after good rainfall, when a greater proportion of hives contain bees. Data from the farms also indicated that the elephants were arriving in increasingly large groups, from fewer than two elephants at the start of the study to almost ten after six years. In addition, the team believe that a number of other events affected the results, including the construction of a new railway (whose fences may have made it harder for elephants to get back into Tsavo East), a prolonged drought, a drive to remove illegal cattle from the parks and the pandemic lockdown."],
+["","Beehive fences had already been tried, first in a small trial in Laikipia and later in other countries, including Tanzania and Mozambique, but these trials involved just a few farms for limited periods. ‘We need more research and support for nature-based solutions to help our communities live better alongside wildlife,’ said Patrick Omondi, whose institute participated in the study."],
+["","The farmers gain an additional benefit from their bees. Apart from protecting crops, the bees make money for the farmers, since the hives produce honey – about a tonne over nine years – and wax, both of which can be sold."],
+["","Bees, however, are not always easy neighbours. To avoid having live hives too close to their houses, some fences were left open on that side. And elephants discovered these gaps. Because the team repair hives and collect honey after dark, to avoid disturbing the farmers in the heat of the day, they're frequently stung by the bees. The colonies require protection, since twenty kinds of pest and parasite were recorded around the hives, with ants a frequent cause of trouble. But drought is a greater danger, since bees depend on rain, and when it struck in 2017, the share of hives with bees in them fell from six in ten to fewer than one in ten, and no honey was harvested that year."],
+["","King and her colleagues believe that, with proper construction and maintenance, beehive fences can provide protection for many years without elephants becoming accustomed to them. But they warn against relying on bees alone, arguing that the fences should be used in combination with other solutions that do not depend on rain, including drought-tolerant crops that elephants find unpalatable, such as sunflowers. ‘Our results also warn that increased habitat disturbance or more frequent droughts could reduce the effectiveness of this nature-based coexistence method,’ says King."]],
+qs:[
+{h:"Questions 1–6: TRUE / FALSE / NOT GIVEN",type:"sel",opts:["TRUE","FALSE","NOT GIVEN"],items:[
+["Elephants have pushed farmers off much of their land.","FALSE","Farms pushed into elephant land, not the reverse."],
+["Elephants that are fully grown are not frightened of any creature.","FALSE","They are afraid of bees."],
+["Lucy King has done research on elephants in several countries besides Kenya.","NOT GIVEN","Other countries' trials are mentioned, not by King."],
+["Bees are proving useful in keeping elephants away from small farms.","TRUE","The fences repelled about three-quarters of elephants."],
+["Elephants gave a low rumbling call more often than they shook their heads.","NOT GIVEN","No comparison of frequency."],
+["Nearly half of the herds in King's experiment began leaving within ten seconds.","TRUE","“Almost half… within 10 seconds”."]]},
+{h:"Questions 7–13: Complete the table. ONE WORD ONLY.",type:"txt",items:[
+["Method: counts of elephant ___","footprints","Team counted footprints after each raid."],
+["Results affected by railway, drought, action against ___ and lockdown","cattle","A drive to remove illegal cattle."],
+["The hives also provided ___ and wax for sale","honey","Hives produce honey and wax."],
+["Some fences have gaps facing farmers' ___","houses","Left open to avoid hives close to their houses."],
+["People repairing hives at night are often ___","stung","They're frequently stung by the bees."],
+["Colonies troubled by insects such as ___","ants","Ants a frequent cause of trouble."],
+["Farmers should plant ___ (a crop elephants may find less tempting)","sunflowers","Drought-tolerant crops such as sunflowers."]]}]},
+
+{t:"Passage 3 – TV Addiction",
+paras:[
+["A","In 1977, Winn argued in The Plug-in Drug that television has properties of addiction. Researchers have been intrigued by this idea, but few have tried to study it systematically. Anecdotal accounts and speculation comprise most of the research on television addiction. Furthermore, similar to the alcohol and drug abuse literature, a conceptual haze between the concepts of heavy exposure, reliance, dependence, and addiction to television remains problematic. A clear distinction needs to be made between these concepts to determine the difference between normal and problem viewing."],
+["B","Foss and Alexander had researched on objects that contain both self-defined heavy viewers (6 hours per day) and non-viewers. They found that many non-viewers called television a drug or a religion and believed that it caused less interaction with friends and family, less time spent doing more productive or healthier things, and less critical thought. Non-viewers reported that television was simply too seductive to have around. Heavy viewers saw addiction to television as a likely outcome, but not for themselves. For them, it was simply a means for escape and relaxation. People who avoid television tend to cite its addictive properties as the reason. Non-viewers in Australia wouldn’t watch because they couldn’t “resist its power”. They regarded it as a depressant drug that dulls the senses. Mander collected around 2,000 anecdotal responses to television that made it sound like “a machine that invades, controls and deadens the people who view it”. Common statements resulted, such as “I feel hypnotized” and “I just can’t keep my eyes off it”. In talking about their television behavior, people compared themselves to mesmerized, drugged out, and spaced-out vegetables. Similarly, Singer asked, “why do we turn the set on almost automatically on awakening in the morning or on returning home from school or work?” Singer, though, said that addiction to television is an extreme position, and speculated that television’s magnetism can be explained by a human “orienting reflex”. That is, we are programmed to respond to new or unexpected stimuli, and because novel and sudden, images are key features of television, it draws our attention. Singer said that the addictive power of television is probably to minimize problems by putting other thoughts in your mind."],
+["C","In an empirical search for this seemingly pervasive psychological phenomenon, Smith used popular literature to generate items for a measure of television addiction. Although the resultant scale was not directly based on the DSM-IV (Diagnostic and Statistical Manual of Mental Disorders), it included some of the concepts such as loss of control, time spent using, withdrawal, attempts to quit, and guilt. Her study via mail of 491 adults living in some mountain areas found that very few of the participants identified with the concepts in her measure; only 11 out of 491 respondents admitted television addiction, although 64% of the respondents reported that television was addictive. Smith found a strong relationship between the amount of time spent viewing and the tendency to call oneself an addict."],
+["D","Nothing that there have been almost no empirical studies of television addiction, McIlwraith, Jacobvitz, Kubey, and Alexander cited an earlier version of the DSM-IV to discuss a possible relationship to television viewing. Using Smith’s measure, they found that only 17 out of 136 college students were self-designated addicts. They reported twice as much television viewing as non-addicts, more mind wandering, distractibility, boredom, and unfocused daydreaming, and tended to score higher on scales measuring introversion and neuroticism. They also reported significantly more dysphoric mood watching, and watching to fill time."],
+["E","Also using Smith’s measure of television addiction, Anderson, Collins, Schmitt, and Jacobvitz found that, for women, stressful life events predicted television addiction-like behavior and guilt about television watching. They argued that women used television in a way that was “analogous to alcohol”, and wondered if television watching served to delay more healthy and appropriate coping strategies. Also using Smith’s measure, McIlwraith found only 10% of the 237 participants sampled while visiting a museum identified themselves as television addicts. McIlwraith found that those who admitted addiction to television watched significantly more hours of television than others, and watched more to escape unpleasant moods and to fill time. McIlwraith’s sample echoed Smith’s, who found that participants most often responded never on all the items about television addiction."],
+["F","According to Smith, the phenomenon of television addiction is unsubstantiated in empirical research, but is robust in anecdotal evidence. For example, like other addictions, television watching is thought to contribute to conflict and breakdowns in family relationships. One woman explained how her husband’s addiction to television contributed to their separation: “There was absolutely no way of spending an evening alone with my husband without television. He was most resentful if I stuck out for my choice of program and most resentful if I turned it off while he slept in front of it”. There are worse stories. Fowles related tragic newspaper accounts due to quarrels about television: “Charles Green of East Palo Alto, California stabbed his sister to death with a hunting knife after she took out the electrical fuses so he would stop viewing. In Latwell, Louisiana, John Gallien shot his sister-in-law because she kept turning down the volume”. Studies of television deprivation also indicate profound and real withdrawal-like symptoms, supporting the notion of addiction."],
+["G","A handful of studies have attempted to study other types of media addiction directly using APA criteria. For example, Fisher found that children could be classified as addicted to video games. The children’s pathological video game playing was based on model criteria such as frequency and duration of play, supernormal expenditures, borrowing and selling of possessions to play, and self-awareness of a problem. Phillips, Rolls, Rouse, and Griffiths studied the video game habits of 868 children, aged 11 to 16. They found that 50 could be classified as addicts. The addicted children played nearly every day, for longer time periods than intended, often to the neglect of homework. They reported feeling better after play, and using play to avoid other things. Also based on APA criteria, a case study in the United Kingdom effectively diagnosed a young man as addicted to pinball machines. Consistent with third-person effect literature, the young man thought that he played too much, but that he was not “addicted”."],
+["H","Therefore, anecdotal and inferential evidence suggests that television can be extremely compelling and important in people’s lives, even beyond dependence or habit. Whether television viewing can truly be addictive is still unclear. Although many have made the comparison and some have even studied addiction based on concepts drawn from popular literature, no researchers have studied and measured television addiction based purely on DSM-IV criteria. Recently, Kubey argued that at least 5 of the 7 DSM-IV criteria are probably applicable to television viewing, but this remains to be tested. Although he did not believe that the addiction criteria of tolerance and continued use despite problems seemed likely for television use, he did believe that all the others could clearly apply. According to Kubey, although we don’t think of television as a substance, we do take it into our minds. Although this is a fruitful area of study, “methods to diagnose television dependence have not been established”. So, it seems that television use may be addictive for some people, but addiction has not been effectively conceptualized in the communication literature. Psychiatry has provided criteria for dependence/addiction that have taken decades to develop, but communication scholars have yet to attempt to use them fully."]],
+qs:[
+{h:"Questions 1–6: Choose the correct heading for paragraphs A, B, D, E, F, G (paragraph C is the example: iii)",type:"sel",opts:["i","ii","iii","iv","v","vi","vii","viii","ix","x","xi"],
+note:"i Television and family feuds · ii Comparisons among heavy viewers and non-viewers · iii Psychological expertise helps to interpret television addiction · iv Television addiction being proved by tragedies · v Conception of television addiction being proposed · vi Resist the power of television addiction · vii Children receive less affection · viii Similarities between using television and alcohol · ix Findings from the campus · x Empirical search for DSM-IV · xi Using methods from television addiction studies on other platforms",items:[
+["Paragraph A","v","Winn’s idea and the need to define the concepts."],
+["Paragraph B","ii","Heavy viewers vs non-viewers."],
+["Paragraph D","ix","College students."],
+["Paragraph E","viii","“Analogous to alcohol”."],
+["Paragraph F","i","Family conflict and quarrels."],
+["Paragraph G","xi","Methods applied to video games and pinball."]]},
+{h:"Questions 7–13: Match each statement with the person",type:"sel",opts:"ABCDEFGH".split(""),note:"A Anderson · B Alexander · C Fowles · D Fisher · E Kubey · F Mander · G Smith · H Winn",items:[
+["found television addiction over two decades ago.","H","Winn, 1977."],
+["found audiences would get hypnotized from viewing too much television.","F","Mander: “I feel hypnotized”."],
+["found there are certain relationships among television and other media.","D","Fisher (video games, paragraph G)."],
+["found that most people did not answer all the questions about television addiction.","G","Smith: most often responded “never”."],
+["found that previous studies remain limited.","B","Alexander (paragraph D: almost no empirical studies)."],
+["related dreadful incidents due to television addiction.","C","Fowles’ newspaper accounts."],
+["found females may be more likely to feel guilty when watching TV.","A","Anderson et al."]]}]}
+];
+// Glossary: word -> [Chinese, pinyin]
+const G={intelligence:["智力","zhìlì"],implicit:["隐含的","yǐnhán de"],theories:["理论","lǐlùn"],judgments:["判断","pànduàn"],cognitive:["认知的","rènzhī de"],elite:["精英","jīngyīng"],opportunities:["机会","jīhuì"],equal:["平等的","píngděng de"],competencies:["能力","nénglì"],assumptions:["假设","jiǎshè"],phenomenon:["现象","xiànxiàng"],culture:["文化","wénhuà"],
+elephants:["大象","dàxiàng"],farmers:["农民","nóngmín"],honeybee:["蜜蜂","mìfēng"],deterrent:["威慑物","wēishè wù"],fences:["围栏","wéilán"],hives:["蜂箱","fēngxiāng"],drought:["干旱","gānhàn"],harvest:["收成","shōuchéng"],footprints:["脚印","jiǎoyìn"],cattle:["牛","niú"],honey:["蜂蜜","fēngmì"],stung:["被蜇","bèi zhē"],ants:["蚂蚁","mǎyǐ"],sunflowers:["向日葵","xiàngrìkuí"],unpalatable:["不可口的","bù kěkǒu de"],
+television:["电视","diànshì"],addiction:["成瘾","chéngyǐn"],addicts:["上瘾者","shàngyǐn zhě"],anecdotal:["轶事的","yìshì de"],dependence:["依赖","yīlài"],viewers:["观众","guānzhòng"],hypnotized:["被催眠的","bèi cuīmián de"],withdrawal:["戒断","jièduàn"],empirical:["实证的","shízhèng de"],guilt:["内疚","nèijiù"],neuroticism:["神经质","shénjīngzhì"],criteria:["标准","biāozhǔn"],coping:["应对","yìngduì"],tolerance:["耐受性","nàishòuxìng"]};
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const wrap=s=>esc(s).replace(/[A-Za-z]+/g,m=>G[m.toLowerCase()]?`<span class="w" data-k="${m.toLowerCase()}">${m}</span>`:m);
+const tabs=document.getElementById("tabs"),panes=document.getElementById("panes");
+const state=[];
+P.forEach((p,pi)=>{
+ const b=document.createElement("button");b.textContent="Passage "+(pi+1);b.onclick=()=>show(pi);tabs.append(b);
+ let n=0,h=`<div class="grid"><div class="box passage"><h2>${esc(p.t.split("– ")[1])}</h2>`;
+ p.paras.forEach(([l,t])=>h+=`<p>${l?`<b class="l">${l}</b>`:""}${wrap(t)}</p>`);
+ h+=`</div><div class="box">`;
+ p.qs.forEach((g,gi)=>{
+  h+=`<div class="sec"><b>${esc(g.h)}</b></div>`+(g.note?`<div class="sec">${esc(g.note)}</div>`:"");
+  g.items.forEach((it,ii)=>{n++;
+   const id=`q${pi}_${gi}_${ii}`;
+   const inp=g.type=="sel"?`<select id="${id}"><option value="">–</option>${g.opts.map(o=>`<option>${o}</option>`).join("")}</select>`:`<input type="text" id="${id}" autocomplete="off" autocapitalize="off" spellcheck="false">`;
+   h+=`<div class="q" id="r${id}"><span class="num">${n}.</span> ${g.type=="txt"?esc(it[0]).replace("___",inp):esc(it[0])+" "+inp}<div class="fb"></div></div>`;
+  });
+ });
+ h+=`<div class="score" id="s${pi}"></div><button class="pri" data-s="${pi}">Submit</button> <button data-r="${pi}">Reset</button></div></div>`;
+ const d=document.createElement("div");d.className="pane";d.innerHTML=h;panes.append(d);
+});
+function show(i){[...panes.children].forEach((e,j)=>e.classList.toggle("show",i==j));[...tabs.children].forEach((e,j)=>e.classList.toggle("on",i==j))}
+show(0);
+function mark(pi){let ok=0,tot=0;
+ P[pi].qs.forEach((g,gi)=>g.items.forEach((it,ii)=>{tot++;
+  const id=`q${pi}_${gi}_${ii}`,el=document.getElementById(id),row=document.getElementById("r"+id);
+  const v=el.value.trim().toLowerCase(),a=it[1].toLowerCase();
+  const good=v==a;if(good)ok++;
+  row.className="q "+(good?"ok":"bad");
+  row.querySelector(".fb").innerHTML=(good?"✓ Correct. ":`✗ Your answer: ${esc(v||"(blank)")}. Correct answer: <b>${esc(it[1])}</b>. `)+esc(it[2]);
+  el.disabled=true;}));
+ document.getElementById("s"+pi).textContent=`Score: ${ok} / ${tot}`;
+ panes.children[pi].classList.add("show-fb");
+}
+function reset(pi){
+ panes.children[pi].classList.remove("show-fb");
+ panes.children[pi].querySelectorAll(".q").forEach(r=>{r.className="q";r.querySelector(".fb").innerHTML="";const e=r.querySelector("select,input");e.disabled=false;e.value=""});
+ document.getElementById("s"+pi).textContent="";
+}
+document.addEventListener("click",e=>{
+ const s=e.target.dataset;
+ if(s.s!==undefined)mark(+s.s);
+ if(s.r!==undefined)reset(+s.r);
+ const tip=document.getElementById("tip");
+ if(e.target.classList.contains("w")&&!document.body.classList.contains("gl-off")){
+  const g=G[e.target.dataset.k],r=e.target.getBoundingClientRect();
+  tip.innerHTML=`${g[0]}<small>${g[1]}</small>`;tip.style.display="block";
+  tip.style.left=Math.max(8,Math.min(r.left,innerWidth-230))+"px";
+  tip.style.top=(r.bottom+6>innerHeight-70?r.top-56:r.bottom+6)+"px";
+ }else tip.style.display="none";
+});
+bGl.onclick=()=>{const o=document.body.classList.toggle("gl-off");bGl.classList.toggle("on",!o);bGl.textContent="Glossary 词汇: "+(o?"off":"on");tip.style.display="none"};
+bPy.onclick=()=>{const o=document.body.classList.toggle("nopy");bPy.classList.toggle("on",!o);bPy.textContent="Pinyin 拼音: "+(o?"hidden":"shown")};
+</script></body></html>
